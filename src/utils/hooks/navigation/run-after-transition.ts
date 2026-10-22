@@ -4,22 +4,26 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 export const useRunAfterTransition = () => {
   const navigation = useNavigation<NativeStackNavigationProp<any>>();
+  return useRunAfterTransitionInNavigation(navigation);
+}
+
+export const useRunAfterTransitionInNavigation = (navigation?: NativeStackNavigationProp<any>) => {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const actionsQueue = useRef<Array<() => void>>([]);
 
   useEffect(() => {
-    const startListener = navigation.addListener('transitionStart', () => {
+    const startListener = navigation?.addListener('transitionStart', () => {
       setIsTransitioning(true);
     });
-    const endListener = navigation.addListener('transitionEnd', () => {
+    const endListener = navigation?.addListener('transitionEnd', () => {
       setIsTransitioning(false);
       actionsQueue.current.forEach((action) => action());
       actionsQueue.current = [];
     });
 
     return () => {
-      startListener();
-      endListener();
+      startListener?.();
+      endListener?.();
     };
   }, [navigation]);
 
