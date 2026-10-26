@@ -103,7 +103,7 @@ export const CredentialOfferDetails: FC<CredentialOfferDetailsProps> = ({
       card={{
         ...card,
         count:
-          parentCredential?.remainingBatchItemCount?.[credential.format ?? ''],
+          parentCredential?.remainingBatchItemCount?.[credential.format ?? ''] ?? card.count,
         credentialId,
         onHeaderPress,
         width: cardWidth,
