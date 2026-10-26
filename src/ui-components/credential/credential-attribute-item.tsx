@@ -405,6 +405,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   biometricWarningText: {
+    flex: 1,
     marginLeft: 4,
   },
   biometricWarningWrapper: {
