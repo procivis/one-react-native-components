@@ -662,6 +662,7 @@ export function credentialDetailFromPresentationV2Credential(
                 presentationCredential.schema.keyStorageSecurity,
               requireInstanceAttestation:
                 presentationCredential.schema.requiresWalletInstanceAttestation,
+              monitorCredentialLifetime: false,
             },
           },
   };

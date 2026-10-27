@@ -302,6 +302,7 @@ export const shareCredentialCardFromV2PresentationCredential = (
               keyStorageSecurityLevel: credential.schema.keyStorageSecurity,
               requireInstanceAttestation:
                 credential.schema.requiresWalletInstanceAttestation,
+              monitorCredentialLifetime: false,
             },
           },
           type: CredentialType.SINGLE,
@@ -379,6 +380,7 @@ export const selectCredentialCardFromV2Credential = (
               keyStorageSecurityLevel: credential.schema.keyStorageSecurity,
               requireInstanceAttestation:
                 credential.schema.requiresWalletInstanceAttestation,
+              monitorCredentialLifetime: false,
             },
           },
           type: CredentialType.SINGLE,
@@ -415,6 +417,7 @@ export const selectCredentialCardFromV2Credential = (
           keyStorageSecurityLevel: credential.schema.keyStorageSecurity,
           requireInstanceAttestation:
             credential.schema.requiresWalletInstanceAttestation,
+          monitorCredentialLifetime: false,
         },
       },
       type: CredentialType.SINGLE,

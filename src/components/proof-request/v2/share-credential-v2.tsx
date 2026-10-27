@@ -120,6 +120,7 @@ export const ShareCredentialV2: FunctionComponent<ShareCredentialV2Props> = ({
               keyStorageSecurityLevel: credential.schema.keyStorageSecurity,
               requireInstanceAttestation:
                 credential.schema.requiresWalletInstanceAttestation,
+              monitorCredentialLifetime: false,
             },
           },
           type: CredentialType.SINGLE,
