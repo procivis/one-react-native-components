@@ -4,6 +4,7 @@ import React, {
   ReactElement,
   useCallback,
   useMemo,
+  useState,
 } from 'react';
 import {
   ColorValue,
@@ -15,7 +16,10 @@ import {
 } from 'react-native';
 
 import { concatTestID } from '../../../utils/testID';
-import { TouchableOpacity } from '../../accessibility/accessibilityHistoryWrappers';
+import {
+  Pressable,
+  TouchableOpacity,
+} from '../../accessibility/accessibilityHistoryWrappers';
 import { Badge } from '../../badge';
 import BlurView from '../../blur/blur-view';
 import ImageOrComponent, {
@@ -93,6 +97,11 @@ const CredentialCard: FC<CredentialCardProps> = ({
     onCardPress?.(credentialId);
   }, [credentialId, onCardPress]);
 
+  const [overlayVisible, setOverlayVisible] = useState(true);
+  const toggleOverlay = useCallback(() => {
+    setOverlayVisible((visible) => !visible);
+  }, []);
+
   const extraView: ReactElement | undefined = useMemo(() => {
     if (!extra) {
       return undefined;
@@ -118,6 +127,17 @@ const CredentialCard: FC<CredentialCardProps> = ({
   }, [notice?.noticeIcon]);
 
   const shouldShowCarousel = cardSize?.width && cardSize.height;
+  const carousel = shouldShowCarousel ? (
+    <CarouselComponent
+      carouselSize={{
+        height: cardSize.height - 60,
+        width: cardSize.width,
+      }}
+      imagesToRender={cardCarouselImages ?? []}
+      style={styles.carousel}
+      testID={concatTestID(testID, 'carousel')}
+    />
+  ) : null;
   return (
     <View style={[styles.card, cardSize, style]} testID={testID}>
       {cardImage ? (
@@ -142,23 +162,24 @@ const CredentialCard: FC<CredentialCardProps> = ({
           testID={concatTestID(testID, 'cardBackgroundColor', String(color))}
         />
       )}
-      {onCardPress && (
-        <TouchableOpacity
-          onPress={cardPressHandler}
+      {onCardPress ? (
+        <>
+          <TouchableOpacity
+            onPress={cardPressHandler}
+            style={styles.cardButton}
+          />
+          {carousel}
+        </>
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          onPress={toggleOverlay}
           style={styles.cardButton}
-        />
+          testID={concatTestID(testID, 'overlayToggle')}
+        >
+          {carousel}
+        </Pressable>
       )}
-      {shouldShowCarousel ? (
-        <CarouselComponent
-          carouselSize={{
-            height: cardSize.height - 60,
-            width: cardSize.width,
-          }}
-          imagesToRender={cardCarouselImages ?? []}
-          style={styles.carousel}
-          testID={concatTestID(testID, 'carousel')}
-        />
-      ) : null}
       <TouchableOpacity
         activeOpacity={0.9}
         disabled={!onHeaderPress}
@@ -173,8 +194,8 @@ const CredentialCard: FC<CredentialCardProps> = ({
       </TouchableOpacity>
       <View style={styles.accessories}>
         {extraView}
-        {count || tags?.length ? (
-          <View style={styles.tagsAndCount}>
+        {overlayVisible && (count || tags?.length) ? (
+          <View pointerEvents="none" style={styles.tagsAndCount}>
             <View style={styles.tags}>
               {tags?.map((t) => (
                 <Badge key={t} type="rect" value={t} />
@@ -258,12 +279,15 @@ const styles = StyleSheet.create({
   },
   tags: {
     alignItems: 'flex-start',
-    flexDirection: 'column',
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 4,
     justifyContent: 'flex-start',
   },
   tagsAndCount: {
     alignItems: 'flex-end',
+    columnGap: 8,
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 12,
