@@ -17,7 +17,11 @@ import {
   EntityTrustedIcon,
   UpIcon,
 } from '../../ui-components/icons';
-import { concatTestID, useCoreConfig } from '../../utils';
+import {
+  concatTestID,
+  resolveLocalizedValue,
+  useCoreConfig,
+} from '../../utils';
 
 export type TrustInfoLabels = {
   secondLine: string;
@@ -66,12 +70,11 @@ const TrustInfo: FC<TrustInfoProps> = ({
         return labels.untrusted;
       }
     }
-    const defaultLanguageName =
-      identifier?.translations?.name[defaultLanguage ?? ''];
     const translatedName =
-      identifier?.translations?.name[language] ??
-      defaultLanguageName ??
-      identifier?.name;
+      resolveLocalizedValue(identifier?.translations?.name, [
+        language,
+        defaultLanguage,
+      ]) ?? identifier?.name;
     return trustInformation?.name ?? translatedName ?? labels.unknown;
   }, [
     identifier,
